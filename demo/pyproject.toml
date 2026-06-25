@@ -13,5 +13,8 @@ dependencies = [
     "langchain-openai>=0.1.0",
 ]
 
+[tool.uv.sources]
+llm-obs-sdk = { workspace = true }
+
 [tool.hatch.build.targets.wheel]
 packages = ["demo"]
