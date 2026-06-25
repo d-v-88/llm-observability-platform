@@ -14,6 +14,13 @@ members = [
     "llm-obs-sdk",
 ]
 
+[manifest.dependency-groups]
+dev = [
+    { name = "httpx", specifier = ">=0.27.0" },
+    { name = "pytest", specifier = ">=8.0" },
+    { name = "pytest-asyncio", specifier = ">=0.23" },
+]
+
 [[package]]
 name = "annotated-doc"
 version = "0.0.4"
@@ -717,30 +724,19 @@ name = "llm-obs-sdk"
 version = "0.1.0"
 source = { editable = "sdk" }
 dependencies = [
+    { name = "langchain-core" },
     { name = "opentelemetry-api" },
     { name = "opentelemetry-exporter-otlp-proto-grpc" },
     { name = "opentelemetry-sdk" },
 ]
 
-[package.optional-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-]
-langchain = [
-    { name = "langchain-core" },
-]
-
 [package.metadata]
 requires-dist = [
-    { name = "langchain-core", marker = "extra == 'langchain'", specifier = ">=0.2.0" },
+    { name = "langchain-core", specifier = ">=0.2.0" },
     { name = "opentelemetry-api", specifier = ">=1.24.0" },
     { name = "opentelemetry-exporter-otlp-proto-grpc", specifier = ">=1.24.0" },
     { name = "opentelemetry-sdk", specifier = ">=1.24.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
-    { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.23" },
 ]
-provides-extras = ["langchain", "dev"]
 
 [[package]]
 name = "lz4"
