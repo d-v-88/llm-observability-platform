@@ -1,12 +1,19 @@
 from fastapi import FastAPI, HTTPException
 
 from app.db import get_client
+from app.routers import cost, errors, latency, overview, usage
 
 app = FastAPI(
     title="LLM Observability Query API",
-    version="0.1.0",
+    version="0.2.0",
     description="Aggregation and query API over the ClickHouse trace store.",
 )
+
+app.include_router(cost.router, prefix="/v1", tags=["cost"])
+app.include_router(latency.router, prefix="/v1", tags=["latency"])
+app.include_router(usage.router, prefix="/v1", tags=["usage"])
+app.include_router(errors.router, prefix="/v1", tags=["errors"])
+app.include_router(overview.router, prefix="/v1", tags=["overview"])
 
 
 @app.get("/health")
