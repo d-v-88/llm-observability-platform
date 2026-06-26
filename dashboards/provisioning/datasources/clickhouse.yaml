@@ -11,6 +11,8 @@ datasources:
       protocol: http
       username: default
       defaultDatabase: llm_obs
+      dialTimeout: 10
+      queryTimeout: 60
     secureJsonData:
       password: ""
     editable: true
