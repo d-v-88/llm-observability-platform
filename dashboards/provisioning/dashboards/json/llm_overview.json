@@ -216,7 +216,7 @@
         {
           "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-main" },
           "rawSql": "SELECT toStartOfHour(timestamp) AS time, route, sum(coalesce(cost_usd,0)) AS cost_usd FROM llm_obs.llm_spans WHERE $__timeFilter(timestamp) AND match(route, '${route:regex}') AND match(model, '${model:regex}') GROUP BY time, route ORDER BY time",
-          "format": "time_series"
+          "format": "timeSeries"
         }
       ]
     },
@@ -237,7 +237,7 @@
         {
           "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-main" },
           "rawSql": "SELECT toStartOfHour(timestamp) AS time, quantile(0.5)(latency_ms) AS p50, quantile(0.95)(latency_ms) AS p95, quantile(0.99)(latency_ms) AS p99 FROM llm_obs.llm_spans WHERE $__timeFilter(timestamp) AND match(route, '${route:regex}') AND match(model, '${model:regex}') GROUP BY time ORDER BY time",
-          "format": "time_series"
+          "format": "timeSeries"
         }
       ]
     },
@@ -258,7 +258,7 @@
         {
           "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-main" },
           "rawSql": "SELECT toStartOfHour(timestamp) AS time, sum(input_tokens) AS input_tokens, sum(output_tokens) AS output_tokens FROM llm_obs.llm_spans WHERE $__timeFilter(timestamp) AND match(route, '${route:regex}') AND match(model, '${model:regex}') GROUP BY time ORDER BY time",
-          "format": "time_series"
+          "format": "timeSeries"
         }
       ]
     },
@@ -300,7 +300,7 @@
         {
           "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-main" },
           "rawSql": "SELECT toStartOfHour(timestamp) AS time, countIf(status_code='STATUS_CODE_ERROR') / count() AS error_rate FROM llm_obs.llm_spans WHERE $__timeFilter(timestamp) AND match(route, '${route:regex}') AND match(model, '${model:regex}') GROUP BY time ORDER BY time",
-          "format": "time_series"
+          "format": "timeSeries"
         }
       ]
     },

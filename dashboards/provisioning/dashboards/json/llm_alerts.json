@@ -36,7 +36,7 @@
         {
           "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-main" },
           "rawSql": "SELECT toStartOfMinute(timestamp) AS time, route, quantile(0.99)(latency_ms) AS p99_ms FROM llm_obs.llm_spans WHERE $__timeFilter(timestamp) GROUP BY time, route ORDER BY time",
-          "format": "time_series"
+          "format": "timeSeries"
         }
       ]
     },
@@ -67,7 +67,7 @@
         {
           "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-main" },
           "rawSql": "SELECT toStartOfMinute(timestamp) AS time, route, countIf(status_code='STATUS_CODE_ERROR') / count() AS error_rate FROM llm_obs.llm_spans WHERE $__timeFilter(timestamp) GROUP BY time, route ORDER BY time",
-          "format": "time_series"
+          "format": "timeSeries"
         }
       ]
     },
@@ -97,7 +97,7 @@
         {
           "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-main" },
           "rawSql": "SELECT toStartOfHour(timestamp) AS time, sum(coalesce(cost_usd,0)) AS cost_usd FROM llm_obs.llm_spans WHERE $__timeFilter(timestamp) GROUP BY time ORDER BY time",
-          "format": "time_series"
+          "format": "timeSeries"
         }
       ]
     },
