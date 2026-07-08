@@ -1,7 +1,6 @@
-# LLM Observability Platform
+# LLM Observability & Cost Platform
 
-Self-hostable observability and cost platform for LLM apps. Traces every request end-to-end —
-prompt, retrieved context, tool calls, token counts, latency, and cost.
+This project is a practical observability stack for LLM applications that helps you monitor prompts, tool calls, latency, token usage, and cost in one place. It is designed for developers who want to understand and debug their AI workflows locally before scaling them to production.
 
 ## Quick Start
 
@@ -24,6 +23,38 @@ open http://localhost:3000   # admin / admin
 - **Query API:** http://localhost:8000/docs
 - **OTel Collector:** grpc=4317, http=4318
 - **ClickHouse HTTP:** http://localhost:8123
+
+## Why this project is useful
+
+This project shows how to build a self-hosted observability stack for LLM applications. It combines tracing, cost tracking, dashboards, and alerts in one local setup so you can demo production-style monitoring without relying on external SaaS tools.
+
+## Publish it on GitHub
+
+1. Create a new repository on GitHub.
+2. In the project folder, run:
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<your-repo-name>.git
+git push -u origin main
+```
+
+3. Enable GitHub Actions by pushing the repository. The included workflow will run tests automatically.
+
+## Demo script for others
+
+A simple 5-minute demo flow:
+
+1. Start the stack with Docker.
+2. Generate sample traffic with the simulator.
+3. Open Grafana and show the dashboards.
+4. Explain the architecture: app -> collector -> ClickHouse -> API -> Grafana.
+5. Optionally show the interactive demo app with a real API key.
+
+For a more detailed walkthrough, see [docs/demo-guide.md](docs/demo-guide.md).
 
 ---
 
