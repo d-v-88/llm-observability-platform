@@ -2,6 +2,48 @@
 
 This project is a practical observability stack for LLM applications that helps you monitor prompts, tool calls, latency, token usage, and cost in one place. It is designed for developers who want to understand and debug their AI workflows locally before scaling them to production.
 
+## The Problem
+
+Teams building AI features often fly blind once the app is live:
+
+- **No visibility into spend.** AI API costs pile up silently until an unexpectedly large bill arrives, with no breakdown of which feature, team, or model caused it.
+- **No way to explain slow or wrong answers.** When an AI response is slow, wrong, or fails, there's no record of what the app actually asked the model, what it got back, or where time was spent.
+- **No shared dashboard for stakeholders.** Engineering, finance, and leadership have no common view of how AI features are performing or costing the business.
+- **Vendor lock-in and data exposure.** Off-the-shelf SaaS monitoring tools require sending prompts and data to a third party.
+
+## Outcomes You Can Achieve
+
+| Outcome | What it means for the business |
+|---|---|
+| **Cost control** | See exactly how much every AI feature, route, and model costs — per hour, per day, per team — and catch runaway spend before the invoice does. |
+| **Faster troubleshooting** | When something breaks or feels slow, see the full trace of what happened, step by step, instead of guessing. |
+| **Reliability visibility** | Track error rates and latency trends over time, with alerts that fire automatically when something looks wrong. |
+| **Data stays in-house** | Runs entirely on your own infrastructure — no prompts, responses, or usage data sent to an external vendor. |
+| **Shared reporting** | One dashboard (Grafana) that engineers, product managers, and finance can all look at — no querying logs or writing code required. |
+
+## How It Works (Flow Architecture)
+
+```mermaid
+flowchart LR
+    A["🤖 Your AI App\n(LangChain / LangGraph)"] -->|"3-line SDK hook"| B["📡 Instrumentation SDK"]
+    B -->|"sends traces"| C["🛰️ OTel Collector"]
+    C -->|"writes"| D[("🗄️ ClickHouse\nTrace + Cost Store")]
+    D --> E["🔌 Query API\ncost · latency · usage · errors"]
+    D --> F["📊 Grafana Dashboards\n+ Alerts"]
+    E --> F
+    F --> G["👀 Engineers, PMs, Finance"]
+
+    style A fill:#5B8DEF,color:#fff
+    style B fill:#5B8DEF,color:#fff
+    style C fill:#8B6FE8,color:#fff
+    style D fill:#E8874A,color:#fff
+    style E fill:#3FAE7A,color:#fff
+    style F fill:#3FAE7A,color:#fff
+    style G fill:#666,color:#fff
+```
+
+**In plain terms:** every time your AI app talks to a model, a lightweight hook records what happened (in 3 lines of code). That record flows through a collector into a database, and shows up automatically in cost, latency, and error dashboards — no manual logging, no separate billing exports, no guesswork.
+
 ## Quick Start
 
 ```bash
@@ -87,7 +129,7 @@ See [docs/instrumentation.md](docs/instrumentation.md) for the full guide.
 
 ---
 
-## Architecture
+## Technical Architecture (detailed)
 
 ```
 LangChain app
