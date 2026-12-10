@@ -120,6 +120,7 @@ class LlmObsCallbackHandler(BaseCallbackHandler):
         parent_run_id: UUID | None = None,
         **kwargs: Any,
     ) -> None:
+        serialized = serialized or {}
         name = serialized.get("name") or (serialized.get("id") or ["chain"])[-1]
         span = self._tracer.start_span(f"chain.{name}", context=self._parent_ctx(parent_run_id))
         token = otel_context.attach(trace.set_span_in_context(span))

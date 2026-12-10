@@ -1,7 +1,7 @@
 """Demo app: a simple LangChain chain instrumented with llm-obs-sdk.
 
 Run:
-    OPENAI_API_KEY=sk-... uv run python demo/demo/app.py
+    GOOGLE_API_KEY=... uv run --package llm-obs-demo python demo/demo/app.py
 
 Spans flow: demo app → OTel Collector (localhost:4317) → ClickHouse → Grafana.
 """
@@ -11,26 +11,26 @@ import sys
 
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 from llm_obs import LlmObsCallbackHandler, configure
 
 
-def build_chain(model: str = "gpt-4o-mini") -> object:
+def build_chain(model: str = "gemini-2.5-flash") -> object:
     prompt = ChatPromptTemplate.from_messages(
         [
             ("system", "You are a concise assistant. Reply in one sentence."),
             ("human", "{question}"),
         ]
     )
-    llm = ChatOpenAI(model=model, temperature=0)
+    llm = ChatGoogleGenerativeAI(model=model, temperature=0)
     return prompt | llm | StrOutputParser()
 
 
 def main() -> None:
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("GOOGLE_API_KEY")
     if not api_key:
-        print("ERROR: OPENAI_API_KEY is not set.", file=sys.stderr)
+        print("ERROR: GOOGLE_API_KEY is not set.", file=sys.stderr)
         sys.exit(1)
 
     otlp_endpoint = os.getenv("OTLP_ENDPOINT", "http://localhost:4317")
